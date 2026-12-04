@@ -388,8 +388,8 @@
         <p class="tagline">Know if it&rsquo;s worth it — before you buy it.</p>
         <p class="hero-lede">The second opinion for your whole portfolio. <b>Options traders</b> grade every trade A&ndash;F before they make it. <b>Dividend investors</b> track every payment coming and build income from payers that actually earn it. <b>Everyone</b> sees every dollar — premium, dividends and growth — in one place, without bouncing between five websites. One price: <b>$9.99 once. No subscription, ever.</b> Try the full version free for 14 days — no card.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="https://wheelgrade.com/app">Try for free</a>
-          <a class="btn btn-ghost" href="https://buy.stripe.com/dRmbJ079c1lC09G4omgnK00" target="_blank" rel="noopener">Buy WheelGrade — $9.99</a>
+          <a class="btn btn-primary" id="hero-try-btn" href="https://wheelgrade.com/app">Try for free</a>
+          <a class="btn btn-ghost" id="hero-buy-btn" href="https://buy.stripe.com/dRmbJ079c1lC09G4omgnK00" target="_blank" rel="noopener">Buy WheelGrade — $9.99</a>
         </div>
         <div class="hero-meta">
           <span class="pill"><b>Analyzer</b> · grade any trade</span>
@@ -917,6 +917,29 @@
    the owner can see site visitors and which channel sent them,
    inside the app — no third-party analytics, no cookies. */
 (function(){try{fetch('https://wheelgrade.com/app/api/track',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({surface:'landing',referrer:document.referrer||''}),keepalive:true}).catch(function(){});}catch(e){}})();
+</script>
+
+<script>
+/* Funnel counters (Dec 4, 2026): the hero buttons report their
+   click to the app — fire-and-forget with keepalive, so navigation
+   is never blocked or delayed. Counted at the click, before any
+   sign-in or checkout. */
+(function () {
+  function bump(event) {
+    try {
+      fetch('/app/api/funnel/event', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ event: event }),
+        keepalive: true
+      }).catch(function () { /* counters are best-effort */ });
+    } catch (e) { /* ignore */ }
+  }
+  var tryBtn = document.getElementById('hero-try-btn');
+  if (tryBtn) tryBtn.addEventListener('click', function () { bump('landing_trial_click'); });
+  var buyBtn = document.getElementById('hero-buy-btn');
+  if (buyBtn) buyBtn.addEventListener('click', function () { bump('landing_buy_click'); });
+})();
 </script>
 </body>
 </html>
