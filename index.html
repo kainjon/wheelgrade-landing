@@ -151,6 +151,40 @@
     .nav-links a:hover{background:rgba(62,207,122,.16);color:#fff}
     .nav-links a:active{background:rgba(62,207,122,.26);color:#fff}
   }
+  /* Grouped nav (Dec 4, 2026, Jon): mirrors the app's restructure —
+     five families with dropdown panels (Portfolio / Trade / Board /
+     Dividends / Markets) plus the singles, so the tools that only
+     lived behind the app's Home doors are on this header too.
+     Desktop panels open on hover or click (JS-driven .open); at
+     1080px and below the Menu panel renders the groups as
+     always-open sections, exactly like the app. */
+  .nav-group{position:relative;flex-shrink:0;display:inline-flex}
+  .nav-group-btn{font-family:inherit;font-size:13.5px;font-weight:600;color:#dcefe4;background:none;border:0;padding:8px;min-height:40px;display:inline-flex;align-items:center;gap:5px;border-radius:8px;white-space:nowrap;cursor:pointer}
+  .nav-group-btn:hover{color:#fff;background:rgba(255,255,255,.13)}
+  .nav-group-chevron{font-size:10px;line-height:1;transition:transform .15s ease}
+  .nav-group.open .nav-group-chevron{transform:rotate(180deg)}
+  .nav-panel{display:none;position:absolute;top:calc(100% + 6px);left:0;min-width:216px;background:#101613;border:1px solid #2e3d33;border-top:3px solid #caa53d;border-radius:12px;padding:6px;box-shadow:0 18px 40px rgba(7,19,11,.35);z-index:40;flex-direction:column;gap:2px}
+  :root[data-theme="dark"] .nav-panel{background:#1a241c;border-color:#33463a;border-top-color:#caa53d}
+  .nav-panel::before{content:"";position:absolute;top:-8px;left:0;right:0;height:8px}
+  .nav-group.open .nav-panel{display:flex}
+  .nav-panel a{justify-content:flex-start;padding:10px 12px;font-size:14px;border-radius:8px;color:#e8ede9}
+  .nav-panel a:hover{background:rgba(62,207,122,.16);color:#fff}
+  @media(min-width:1081px){
+    /* The grouped bar fits without the old sideways scroll — and
+       visible overflow lets the panels escape the band. */
+    .nav-links{overflow:visible}
+  }
+  @media(max-width:1080px){
+    .nav-links{max-height:calc(100vh - 110px);overflow-y:auto;justify-content:flex-start}
+    .nav-links > * + *{border-top:1px solid rgba(255,255,255,.09)}
+    .nav-group{display:block}
+    .nav-group-btn{pointer-events:none;width:100%;justify-content:flex-start;font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#93b39e;padding:14px 16px 2px;min-height:0;background:none;border-radius:0}
+    .nav-group-chevron{display:none}
+    .nav-panel{display:flex;position:static;min-width:0;background:none;border:0;border-radius:0;padding:0;box-shadow:none}
+    :root[data-theme="dark"] .nav-panel{background:none;border:0}
+    .nav-panel::before{display:none}
+    .nav-panel a{border-radius:0;padding:13px 16px;font-size:15.5px;min-height:48px}
+  }
   @media(max-width:640px){
     .nav{gap:6px}
     .brand{font-size:18px}
@@ -361,14 +395,48 @@
     <button class="nav-menu-btn" id="nav-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span class="nav-menu-label">Menu</span><span class="nav-menu-chevron" aria-hidden="true">▾</span></button>
     <div class="nav-links" id="nav-links">
       <a href="https://wheelgrade.com/app#home">Home</a>
-      <a href="https://wheelgrade.com/app#portfolio">My Portfolio</a>
-      <a href="https://wheelgrade.com/app#dashboard">Dashboard</a>
-      <a href="https://wheelgrade.com/app#analyzer">Analyzer</a>
-      <a href="https://wheelgrade.com/app#board">Board</a>
+      <div class="nav-group" data-group="portfolio">
+        <button class="nav-group-btn" type="button" aria-expanded="false" aria-haspopup="true">Portfolio<span class="nav-group-chevron" aria-hidden="true">▾</span></button>
+        <div class="nav-panel">
+          <a href="https://wheelgrade.com/app#portfolio">My Portfolio</a>
+          <a href="https://wheelgrade.com/app#dashboard">Dashboard</a>
+          <a href="https://wheelgrade.com/app#networth">Net Worth</a>
+          <a href="https://wheelgrade.com/app#worksheet">Worksheet</a>
+        </div>
+      </div>
+      <div class="nav-group" data-group="trade">
+        <button class="nav-group-btn" type="button" aria-expanded="false" aria-haspopup="true">Trade<span class="nav-group-chevron" aria-hidden="true">▾</span></button>
+        <div class="nav-panel">
+          <a href="https://wheelgrade.com/app#analyzer">Analyzer</a>
+          <a href="https://wheelgrade.com/app#deploy">Deploy cash</a>
+          <a href="https://wheelgrade.com/app#compare">Compare stocks</a>
+          <a href="https://wheelgrade.com/app#builder">Portfolio Builder</a>
+        </div>
+      </div>
+      <div class="nav-group" data-group="board">
+        <button class="nav-group-btn" type="button" aria-expanded="false" aria-haspopup="true">Board<span class="nav-group-chevron" aria-hidden="true">▾</span></button>
+        <div class="nav-panel">
+          <a href="https://wheelgrade.com/app#board">The Board</a>
+          <a href="https://wheelgrade.com/app#elite">Elite 32</a>
+          <a href="https://wheelgrade.com/app#90club">90 Club</a>
+          <a href="https://wheelgrade.com/app#forever">Forever List</a>
+        </div>
+      </div>
+      <div class="nav-group" data-group="dividends">
+        <button class="nav-group-btn" type="button" aria-expanded="false" aria-haspopup="true">Dividends<span class="nav-group-chevron" aria-hidden="true">▾</span></button>
+        <div class="nav-panel">
+          <a href="https://wheelgrade.com/app#dividends">Dividends</a>
+          <a href="https://wheelgrade.com/app#divelite">Dividend Elite</a>
+        </div>
+      </div>
+      <div class="nav-group" data-group="markets">
+        <button class="nav-group-btn" type="button" aria-expanded="false" aria-haspopup="true">Markets<span class="nav-group-chevron" aria-hidden="true">▾</span></button>
+        <div class="nav-panel">
+          <a href="https://wheelgrade.com/app#earnings">Earnings</a>
+          <a href="https://wheelgrade.com/app#reports">Fed Watch</a>
+        </div>
+      </div>
       <a href="https://wheelgrade.com/app#watchlist">Watchlist</a>
-      <a href="https://wheelgrade.com/app#dividends">Dividends</a>
-      <a href="https://wheelgrade.com/app#earnings">Earnings</a>
-      <a href="https://wheelgrade.com/app#reports">Fed Watch</a>
       <a href="https://wheelgrade.com/app#learn">Learn</a>
       <a href="https://wheelgrade.com/app#pricing">Pricing</a>
       <a href="https://wheelgrade.com/app#support">Support</a>
@@ -875,6 +943,13 @@
    an outside tap and Escape. Desktop never sees it (button hidden,
    links inline) — see the 940px media query. */
 (function(){var btn=document.getElementById('nav-menu-btn');var nav=document.getElementById('nav-links');if(!btn||!nav)return;function close(){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label','Open menu');}btn.addEventListener('click',function(e){e.stopPropagation();var open=nav.classList.toggle('open');btn.setAttribute('aria-expanded',open?'true':'false');btn.setAttribute('aria-label',open?'Close menu':'Open menu');});nav.addEventListener('click',function(e){if(e.target.closest('a'))close();});document.addEventListener('click',function(e){if(!nav.contains(e.target))close();});document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});})();
+/* Grouped nav dropdowns (Dec 4, 2026): mirrors the app — desktop
+   panels open on hover OR click (a click pins, a second click
+   closes); Escape and outside clicks close all, suppressing hover
+   for the group under the pointer so Escape visibly wins. At
+   1080px and below the Menu panel shows the groups as sections,
+   so the hover gate checks the width. */
+(function(){var mq=window.matchMedia('(min-width: 1081px)');var groups=[].slice.call(document.querySelectorAll('.nav-group'));if(!groups.length)return;var suppressed=null;function setOpen(g,open,pinned){var b=g.querySelector('.nav-group-btn');g.classList.toggle('open',open);g.classList.toggle('nav-pinned',!!(open&&pinned));if(b)b.setAttribute('aria-expanded',open?'true':'false');}function closeAll(except){groups.forEach(function(g){if(g!==except)setOpen(g,false,false);});}groups.forEach(function(g){var b=g.querySelector('.nav-group-btn');if(b)b.addEventListener('click',function(e){e.stopPropagation();suppressed=null;if(g.classList.contains('open')&&g.classList.contains('nav-pinned'))setOpen(g,false,false);else{closeAll(g);setOpen(g,true,true);}});g.addEventListener('mouseenter',function(){if(!mq.matches||suppressed===g)return;closeAll(g);if(!g.classList.contains('open'))setOpen(g,true,false);});g.addEventListener('mouseleave',function(){if(suppressed===g)suppressed=null;if(!mq.matches)return;if(!g.classList.contains('nav-pinned'))setOpen(g,false,false);});});document.addEventListener('click',function(e){if(e.target.closest('.nav-group'))return;var open=document.querySelector('.nav-group.open');if(open&&open.matches(':hover'))suppressed=open;closeAll(null);});document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;var open=document.querySelector('.nav-group.open');if(open&&open.matches(':hover'))suppressed=open;closeAll(null);});})();
 </script>
 <script>
 /* Brand pill — session-aware (Jon, Nov 16): ON EVERY PAGE the pill
