@@ -104,7 +104,7 @@
 
   /* Nav */
   header{position:sticky;top:0;z-index:20;background:var(--nav-bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  .nav{display:flex;align-items:center;gap:18px;min-height:60px}
+  .nav{display:flex;align-items:center;gap:12px;min-height:60px}
   /* Black-pill home brand (top-left), restored Nov 14, 2026 — the
      design Jon liked: black pill, white "Wheel", green "Grade",
      green house icon. In dark mode the pill uses a slightly lighter
@@ -121,13 +121,16 @@
   .theme-toggle{margin-left:12px;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg-card);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
   .theme-toggle:hover{background:var(--bg-soft)}
   .theme-toggle .theme-icon{font-size:15px;line-height:1}
-  /* One line on desktop (Jon, Nov 16): nowrap everywhere, links
-     tightened (14px, 9px side padding, 2px gap) — measured ~893px
-     for brand + all nine links + theme toggle, so the row fits a
-     single line from ~940px up; below that the dropdown takes over
-     (see the 940px query) and the row never wraps or side-scrolls. */
-  .nav-links{margin-left:auto;display:flex;gap:2px;flex-wrap:nowrap}
-  .nav-links a{color:var(--ink-2);text-decoration:none;font-size:14px;font-weight:600;padding:10px 6px;min-height:44px;display:inline-flex;align-items:center;border-radius:8px;white-space:nowrap}
+  /* One line on desktop: nowrap everywhere. The nav has FOURTEEN
+     links now (Dec 4, 2026) and the row is measured ~1,050px all-in
+     (brand + links at 13px/3px side padding + icon-only theme
+     toggle), so it fits the 1,120px wrap on a single line from
+     1,141px viewport up; at 1,140px and below the dropdown takes
+     over and the row never wraps or side-scrolls. (The dropdown
+     breakpoint drifted to 1360px at some point, which put the phone
+     hamburger on ordinary desktops — Jon caught it Dec 4.) */
+  .nav-links{margin-left:auto;display:flex;gap:0;flex-wrap:nowrap}
+  .nav-links a{color:var(--ink-2);text-decoration:none;font-size:13px;font-weight:600;padding:10px 3px;min-height:44px;display:inline-flex;align-items:center;border-radius:8px;white-space:nowrap}
   .nav-links a:hover{color:var(--ink);background:var(--bg-soft)}
   /* Menu button — phone/narrow widths only (dropdown below). */
   .nav-menu-btn{display:none;margin-left:auto;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg-card);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
@@ -140,7 +143,7 @@
      green-tint press/hover state, and Sign in as a solid green
      call-to-action row closing the panel. Same panel in both
      themes; the dark-theme fill lifts slightly off the black page. */
-  @media(max-width:1360px){
+  @media(max-width:1140px){
     .nav-menu-btn{display:inline-flex}
     .nav-links{display:none;position:absolute;top:calc(100% + 6px);right:20px;width:min(280px,calc(100vw - 40px));flex-direction:column;gap:0;margin-left:0;padding:0;overflow:hidden;background:#101613;border:1px solid #2e3d33;border-top:3px solid #caa53d;border-radius:14px;box-shadow:0 18px 40px rgba(7,19,11,.35);z-index:30}
     :root[data-theme="dark"] .nav-links{background:#1a241c;border-color:#33463a;border-top-color:#caa53d}
@@ -152,7 +155,9 @@
     .nav-links a[href$="#signin"]{background:#0e7a52;color:#fff;font-weight:700}
     .nav-links a[href$="#signin"]:hover{background:#0a5f40;color:#fff}
   }
-  @media(max-width:1500px){ .theme-label{display:none} }
+  /* Theme toggle is icon-only at every width (Dec 4, 2026): with the
+     label shown, the 14-link row outgrows its 1,120px wrap. */
+  .theme-label{display:none}
   @media(max-width:640px){
     .nav{gap:6px}
     .brand{font-size:18px}
