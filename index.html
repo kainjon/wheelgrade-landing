@@ -3,6 +3,33 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
+<script>
+/* First-timer funnel (Dec 4, 2026): a browser with no trace of the app
+   goes straight into the app — the sales page is one wall too many in
+   front of the product. Anyone who has used the app in this browser
+   (any wg_ localStorage key or wg_ cookie) is NOT bounced and sees this
+   page normally. ?site=1 forces the sales page and plants a wg_ flag so
+   later root visits and internal links behave. */
+(function () {
+  try {
+    var bypass = false;
+    try { bypass = new URLSearchParams(location.search).get('site') === '1'; } catch (e) {}
+    if (bypass) {
+      try { localStorage.setItem('wg_site', '1'); } catch (e) {}
+      return;
+    }
+    var seen = false;
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf('wg_') === 0) { seen = true; break; }
+      }
+    } catch (e) {}
+    if (!seen && /(?:^|;\s*)wg_/.test(document.cookie || '')) seen = true;
+    if (!seen) location.replace('/app');
+  } catch (e) {}
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta name="description" content="Grade any options trade A–F before you make it, track every lot, spread, premium dollar and dividend, and build income from 26 vetted dividend payers with a graded portfolio simulator. Stocks, options, dividends — one app. One-time $9.99, no subscription." />
