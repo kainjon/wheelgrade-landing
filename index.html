@@ -350,6 +350,13 @@
   .live{margin-left:auto;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--green);background:var(--green-tint);padding:5px 9px;border-radius:999px;white-space:nowrap}
   .install-note{font-size:14px;color:var(--ink-2);margin:16px 0 0;line-height:1.6}
 
+  /* The weekly note signup (Dec 6, 2026) */
+  .nl-block{max-width:560px;margin:0 0 26px}
+  .nl-block h3{font-family:"Archivo",sans-serif;font-size:19px;margin:0 0 6px}
+  .nl-block p{font-size:14.5px;color:var(--ink-2);line-height:1.6;margin:0 0 12px}
+  .nl-form{display:flex;gap:10px;flex-wrap:wrap}
+  .nl-form input[type="email"]{flex:1 1 240px;padding:12px 14px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg-card);color:var(--ink)}
+  .nl-note{font-size:13.5px;color:var(--ink-2);margin:10px 0 0}
   footer{border-top:1px solid var(--line);background:var(--bg-soft);padding:40px 0 48px}
   .foot-brand{font-family:"Archivo",sans-serif;font-weight:900;font-size:19px;margin:0 0 4px}
   .foot-tag{font-size:13.5px;color:var(--ink-2);margin:0 0 22px}
@@ -947,6 +954,15 @@
   <div class="wrap">
     <p class="foot-brand">WheelGrade</p>
     <p class="foot-tag">Grade any wheel trade before you make it — then track every dollar of premium you collect.</p>
+    <div class="nl-block">
+      <h3>The weekly note — free, every Monday</h3>
+      <p>One email a week: the week ahead, one graded name worth a look, and Jon&rsquo;s running premium tally — the same numbers he trades on. No spam. Unsubscribe any time, one click.</p>
+      <form class="nl-form" id="nl-landing-form">
+        <input type="email" id="nl-landing-email" placeholder="you@email.com" autocomplete="email" required>
+        <button class="btn btn-primary" type="submit">Get the note</button>
+      </form>
+      <p class="nl-note" id="nl-landing-note"></p>
+    </div>
     <p class="disclaimer-short">For education only — not financial advice.</p>
     <p class="disclaimer-full">This app is for educational and informational purposes only. It is not financial advice and is not a recommendation to buy or sell any security. Options involve substantial risk of loss, including loss of the entire premium paid. Consult a licensed financial advisor before making investment decisions.</p>
     <p class="built-by"><b>Guides:</b> <a href="https://wheelgrade.com/wheel-strategy-calculator/">Wheel Strategy Calculator</a><span class="foot-sep" aria-hidden="true">·</span><a href="https://wheelgrade.com/cash-secured-put-calculator/">Cash-Secured Put Calculator</a><span class="foot-sep" aria-hidden="true">·</span><a href="https://wheelgrade.com/covered-call-calculator/">Covered Call Calculator</a><span class="foot-sep" aria-hidden="true">·</span><a href="https://wheelgrade.com/dividend-tracker/">Dividend Tracker</a><span class="foot-sep" aria-hidden="true">·</span><a href="https://wheelgrade.com/best-wheel-strategy-stocks/">Best Wheel Strategy Stocks</a><span class="foot-sep" aria-hidden="true">·</span><a href="https://wheelgrade.com/selling-puts-for-income/">Selling Puts for Income</a><span class="foot-sep" aria-hidden="true">·</span><a href="https://wheelgrade.com/covered-call-stocks/">Covered Call Stocks</a><span class="foot-sep" aria-hidden="true">·</span><a href="https://wheelgrade.com/options-income-strategy/">Options Income Strategy</a><span class="foot-sep" aria-hidden="true">·</span><a href="https://wheelgrade.com/dividend-growth-tracker/">Dividend Growth Tracker</a><span class="foot-sep" aria-hidden="true">·</span><a href="https://wheelgrade.com/yield-on-cost-calculator/">Yield on Cost Calculator</a></p>
@@ -1038,6 +1054,12 @@
   var buyBtn = document.getElementById('hero-buy-btn');
   if (buyBtn) buyBtn.addEventListener('click', function () { bump('landing_buy_click'); });
 })();
+</script>
+<script>
+/* The weekly note signup (Dec 6, 2026): posts to the app's own
+   subscribe endpoint (same origin) — double opt-in, so a signup
+   only lands after the confirmation email's click. */
+(function(){var f=document.getElementById('nl-landing-form');if(!f)return;f.addEventListener('submit',function(ev){ev.preventDefault();var em=document.getElementById('nl-landing-email').value.trim();var note=document.getElementById('nl-landing-note');if(!em)return;fetch('/app/api/newsletter/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,source:'landing'})}).then(function(r){return r.json();}).then(function(d){note.textContent=d&&d.ok?'Check your email — one tap on the confirmation link and you\u2019re on the list.':'That didn\u2019t go through — check the address and try again.';if(d&&d.ok)f.reset();}).catch(function(){note.textContent='That didn\u2019t go through — try again in a moment.';});});})();
 </script>
 </body>
 </html>
