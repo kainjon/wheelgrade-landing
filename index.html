@@ -71,13 +71,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script>try{if(localStorage.getItem('wheelgrade-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}</script>
+<script>try{if(localStorage.getItem('wheelgrade-theme')!=='light'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){document.documentElement.setAttribute('data-theme','dark');}</script>
 <style>
-  /* LIGHT is the default theme (Nov 14, 2026); dark is available
-     through the header toggle, which sets data-theme="dark" on <html>
-     and is remembered in localStorage ('wheelgrade-theme'). The dark
-     palette below is the former default (#0b100d page bg), kept intact
-     so the toggle restores it exactly. */
+  /* DARK is the default theme (Dec 6, 2026 — Jon's ruling: dark is
+     the better look for first-timers, mirroring the app); the head
+     script above sets data-theme="dark" on <html> pre-paint unless a
+     saved 'light' choice in localStorage ('wheelgrade-theme') wins.
+     The header toggle flips the theme and remembers the choice. The
+     dark palette below is the #0b100d page bg. */
   :root{
     --bg:#ffffff; --bg-soft:#f2f5f2; --bg-card:#ffffff; --ink:#101613; --ink-2:#3d4741; --ink-3:#6b7770; --dim:#3d4741;
     --line:#dfe5df; --green:#0e7a52; --green-bright:#0e7a52; --green-tint:#e7f4ec; --amber:#9a6a00; --amber-tint:#faf0d7;
@@ -403,7 +404,7 @@
 <header>
   <div class="wrap nav">
     <a class="brand" href="#top" aria-label="WheelGrade home"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg><span class="brand-tx"><span>Wheel<span class="g">Grade</span></span><span class="brand-line"></span></span></a>
-    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode"><span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">Dark</span></button>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Light</span></button>
   </div>
   <nav class="site-nav" aria-label="WheelGrade sections">
     <button class="nav-menu-btn" id="nav-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span class="nav-menu-label">Menu</span><span class="nav-menu-chevron" aria-hidden="true">▾</span></button>
