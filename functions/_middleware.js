@@ -29,6 +29,14 @@ export async function onRequest(context) {
   if (KEEP_LIVE.has(url.pathname)) {
     return context.next();
   }
+  // /app belongs to the app Worker, never to this site. On the real
+  // domain those requests never reach Pages (the Worker route takes
+  // them first); passing them through here only matters on the
+  // *.pages.dev preview host, where it keeps the redirect from
+  // looping onto itself.
+  if (url.pathname === "/app" || url.pathname.startsWith("/app/")) {
+    return context.next();
+  }
   const target = new URL("/app/", url.origin);
   for (const [key, value] of url.searchParams) {
     target.searchParams.append(key, value);
