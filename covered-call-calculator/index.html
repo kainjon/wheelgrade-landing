@@ -375,6 +375,21 @@
   .cta-band{text-align:center;max-width:42em;margin:0 auto}
   .cta-band p{color:var(--ink-2);font-size:16.5px;line-height:1.6}
   .related{font-size:15px;color:var(--ink-2);margin-top:26px}
+
+  .calc-card{background:var(--bg-card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:26px}
+  .calc-card h3{font-family:"Archivo",sans-serif;font-size:20px;font-weight:800;margin:0 0 4px;letter-spacing:-.01em;color:var(--ink)}
+  .calc-card .calc-sub{font-size:15px;color:var(--ink-2);margin:0 0 18px;line-height:1.55}
+  .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:560px){.calc-grid{grid-template-columns:1fr}}
+  .calc-field label{display:block;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
+  .calc-field input{width:100%;font:inherit;font-size:17px;font-weight:600;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+  .calc-field input:focus{outline:2px solid var(--green);outline-offset:1px;border-color:var(--green)}
+  .calc-results{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:18px}
+  @media(max-width:560px){.calc-results{grid-template-columns:1fr 1fr}}
+  .calc-res{background:var(--bg-soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .calc-res .k{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+  .calc-res .v{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:18px;margin-top:3px;color:var(--ink)}
+  .calc-note{font-size:13.5px;color:var(--ink-3);margin:16px 0 0;line-height:1.55}
 </style>
 </head>
 <body>
@@ -425,6 +440,36 @@
       <div class="copy" style="margin-top:28px">
         <p><span class="formula">Monthly rent&nbsp;&nbsp;= premium ÷ current share value<br>If called away = (strike − your basis) + every premium collected</span></p>
         <p>Worked example: you own shares at a <b>$453.50 basis</b> and sell a <b>$475 call for $5.00</b> with a month to go. The rent is <b>$500</b> on the position. If the shares are called away, your total gain is <b>($475 − $453.50) + $5.00 = $26.50 a share</b> — plus any earlier premiums. If they aren't, you keep the $500 and sell the next call.</p>
+        <div class="calc-card">
+          <h3>Run your own numbers</h3>
+          <p class="calc-sub">The same math, on your shares. Prefilled with the worked example above — change any number and the results follow.</p>
+          <div class="calc-grid">
+            <div class="calc-field">
+              <label for="cc-basis">Your cost basis ($/share)</label>
+              <input id="cc-basis" type="number" inputmode="decimal" min="0" step="any" value="453.50">
+            </div>
+            <div class="calc-field">
+              <label for="cc-strike">Call strike price ($)</label>
+              <input id="cc-strike" type="number" inputmode="decimal" min="0" step="any" value="475">
+            </div>
+            <div class="calc-field">
+              <label for="cc-premium">Call premium per share ($)</label>
+              <input id="cc-premium" type="number" inputmode="decimal" min="0" step="any" value="5.00">
+            </div>
+            <div class="calc-field">
+              <label for="cc-contracts">Contracts</label>
+              <input id="cc-contracts" type="number" inputmode="numeric" min="0" step="1" value="1">
+            </div>
+          </div>
+          <div class="calc-results">
+            <div class="calc-res"><div class="k">Premium collected</div><div class="v" id="cc-r-income">$500</div></div>
+            <div class="calc-res"><div class="k">Return for the cycle</div><div class="v" id="cc-r-cycle">1.1%</div></div>
+            <div class="calc-res"><div class="k">Basis after premium</div><div class="v" id="cc-r-basis">$448.50</div></div>
+            <div class="calc-res"><div class="k">Gain if called away (per share)</div><div class="v" id="cc-r-called">$26.50</div></div>
+            <div class="calc-res"><div class="k">Gain if called away (total)</div><div class="v" id="cc-r-called-total">$2,650</div></div>
+          </div>
+          <p class="calc-note">Return for the cycle is the premium measured against your cost basis per share — the yardstick is about 1% a month. If the strike sits below your basis, the called-away gain turns into a loss: that is exactly the trap the grade flags before you sell the call.</p>
+        </div>
         <p>The trap a calculator won't catch: a strike <b>below your basis</b>. It pays a little more premium — and if the shares are called, it locks in a loss on a stock that went up. The second trap is a strike so close that a good month gets capped for pocket change. Both are grading problems, not arithmetic problems.</p>
       </div>
     </div>
@@ -548,5 +593,14 @@
 (function(){var el=document.getElementById('market-strip');if(!el)return;function fmtNum(n){var d=Math.abs(n)>=10000?0:2;return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});}function fmtSigned(n){return (n>0?'+':'')+fmtNum(n);}function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}function load(){fetch('/app/api/market-strip',{headers:{'Accept':'application/json'}}).then(function(r){if(!r.ok)throw new Error('market-strip '+r.status);return r.json();}).then(function(data){if(!data||!data.rows||!data.rows.length){el.hidden=true;return;}var modeHtml=data.mode==='live'?'<span class="ms-mode ms-mode-live"><span class="ms-mode-dot"></span>LIVE</span>':(data.mode==='futures'?'<span class="ms-mode"><span class="ms-mode-dot"></span>FUTURES</span>':'');el.innerHTML=modeHtml+data.rows.map(function(r){var cls=r.changePct>0?'up':(r.changePct<0?'down':'none');return '<span class="ms-item"><span class="ms-label">'+esc(r.label)+'</span><span class="ms-value">'+fmtNum(r.value)+'</span><span class="ms-change '+cls+'">'+fmtSigned(r.changePct)+'%</span></span>';}).join('');el.hidden=false;}).catch(function(){el.hidden=true;});}load();setInterval(load,60000);})();
 </script>
 
+
+<script>
+/* Covered call calculator — the worked example's math, live:
+   collected = premium x 100 x contracts; return for the cycle =
+   premium / basis; basis after premium = basis - premium;
+   gain if called away = (strike - basis) + premium, per share and
+   in total. Recomputes on every keystroke; no button, no submit. */
+(function(){function num(id){var el=document.getElementById(id);var v=parseFloat(el?el.value:'');return isFinite(v)?v:0;}function set(id,t){var el=document.getElementById(id);if(el)el.textContent=t;}function money0(n){return '$'+Math.round(n).toLocaleString('en-US');}function money2(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}function pct(n){var s=n.toFixed(2);if(parseFloat(s)===0)return '0%';if(s.slice(-1)==='0')s=s.slice(0,-1);return s+'%';}function calc(){var basis=Math.max(0,num('cc-basis'));var strike=Math.max(0,num('cc-strike'));var prem=Math.max(0,num('cc-premium'));var contracts=Math.max(0,Math.floor(num('cc-contracts')));var collected=prem*100*contracts;var cyc=basis>0?prem/basis*100:0;var called=(strike-basis)+prem;set('cc-r-income',money0(collected));set('cc-r-cycle',pct(cyc));set('cc-r-basis',money2(basis-prem));set('cc-r-called',money2(called));set('cc-r-called-total',money0(called*100*contracts));}['cc-basis','cc-strike','cc-premium','cc-contracts'].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener('input',calc);});calc();})();
+</script>
 </body>
 </html>
